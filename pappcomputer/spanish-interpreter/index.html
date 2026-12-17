@@ -172,25 +172,34 @@
         #inspection:checked + .inspection-button .off-label { display: none; }
         #inspection:not(:checked) + .inspection-button .on-label { display: none; }
     
+        /* Six CSS-only selector states, matching the 141px scale ticks. */
         .safe-state { position: absolute; width: 1px; height: 1px; opacity: 0; }
         .dtab-hit { display: none; user-select: none; }
-        body:has(#digit3:checked) .hit-3,
-        body:has(#digit7:checked) .hit-7,
-        body:has(#digit5:checked) .hit-5 { display: block; }
-        body:has(#digit7:checked) .d,
-        body:has(#digit7:checked) .dtab-hit { transform: translateX(282px); }
-        body:has(#digit5:checked) .d,
-        body:has(#digit5:checked) .dtab-hit { transform: translateX(564px); }
+        body:has(#position0:checked) .hit-0 { display: block; }
+        body:has(#position1:checked) .hit-1 { display: block; }
+        body:has(#position1:checked) .d,
+        body:has(#position1:checked) .dtab-hit { transform: translateX(141px); }
+        body:has(#position2:checked) .hit-2 { display: block; }
+        body:has(#position2:checked) .d,
+        body:has(#position2:checked) .dtab-hit { transform: translateX(282px); }
+        body:has(#position3:checked) .hit-3 { display: block; }
+        body:has(#position3:checked) .d,
+        body:has(#position3:checked) .dtab-hit { transform: translateX(423px); }
+        body:has(#position4:checked) .hit-4 { display: block; }
+        body:has(#position4:checked) .d,
+        body:has(#position4:checked) .dtab-hit { transform: translateX(564px); }
+        body:has(#position5:checked) .hit-5 { display: block; }
+        body:has(#position5:checked) .d,
+        body:has(#position5:checked) .dtab-hit { transform: translateX(705px); }
     </style>
 </head>
 
 <body>
-    <h1>Pappcomputer: Tresor öffne dich! (Crack the Safe!)</h1>
+    <h1>Pappcomputer: Spanish Interpreter</h1>
     <p>From the 1969 book "Wir bauen ein Computer" by Alexander Stüler.</p>
-    <p>If we select one of the Spanish words, for example "perro" in the top row, and move the selector tongue I to B, and the image of the dog appears in the output. 
+    <p>If we select one of the Spanish words, for example "perro" in the top row, and move the selector I to B, then the image of the dog appears in the output. 
     Selecting "A" and "mesa" brings a table to mind. 
-    Again, pay attention to the idle selector tongue II in the left section of the slot. 
-    Otherwise, our computer will deliver an incorrect translation.</p>
+    Selector II should be placed in the 'idle' position (left), otherwise, the computer will deliver an incorrect interpretation.</p>
     <input id="inspection" class="inspection-toggle" type="checkbox">
     <label for="inspection" class="inspection-button"><span class="off-label">Transparent view</span><span class="on-label">Normal view</span></label>
     <div class="viewport">
@@ -199,20 +208,26 @@
             <img class="layer c" src="c.png" width="785" height="628" alt="">
             <img class="layer b" src="b.png" width="624" height="628" alt="">
             <img class="layer y" src="y.png" width="386" height="240" alt="">
-            <img class="layer x" src="x.png" width="1309" height="440" alt="">
+            <img class="layer x" src="x.png" width="1309" height="434" alt="">
             <span class="bit-legend legend-a">I</span>
             <span class="bit-legend legend-b">II</span>
             <span class="bit-legend legend-c">III</span>
-            <input class="safe-state" type="radio" name="digit0" id="digit3" checked>
-            <input class="safe-state" type="radio" name="digit0" id="digit7">
-            <input class="safe-state" type="radio" name="digit0" id="digit5">
-            <label class="tab-hit dtab-hit hit-3" for="digit7" title="Selector III: click for 7" aria-label="Digit C is 3, select 7"></label>
-            <label class="tab-hit dtab-hit hit-7" for="digit5" title="Selector III: click for 5" aria-label="Digit C is 7, select 5"></label>
-            <label class="tab-hit dtab-hit hit-5" for="digit3" title="Selector III: click for 3" aria-label="Digit C is 5, select 3"></label>
+            <input class="safe-state" type="radio" name="selectorIII" id="position0" checked>
+            <input class="safe-state" type="radio" name="selectorIII" id="position1">
+            <input class="safe-state" type="radio" name="selectorIII" id="position2">
+            <input class="safe-state" type="radio" name="selectorIII" id="position3">
+            <input class="safe-state" type="radio" name="selectorIII" id="position4">
+            <input class="safe-state" type="radio" name="selectorIII" id="position5">
+            <label class="tab-hit dtab-hit hit-0" for="position1" title="Selector III: position 1 of 6" aria-label="Move selector III to position 2"></label>
+            <label class="tab-hit dtab-hit hit-1" for="position2" title="Selector III: position 2 of 6" aria-label="Move selector III to position 3"></label>
+            <label class="tab-hit dtab-hit hit-2" for="position3" title="Selector III: position 3 of 6" aria-label="Move selector III to position 4"></label>
+            <label class="tab-hit dtab-hit hit-3" for="position4" title="Selector III: position 4 of 6" aria-label="Move selector III to position 5"></label>
+            <label class="tab-hit dtab-hit hit-4" for="position5" title="Selector III: position 5 of 6" aria-label="Move selector III to position 6"></label>
+            <label class="tab-hit dtab-hit hit-5" for="position0" title="Selector III: position 6 of 6" aria-label="Move selector III to position 1"></label>
             <img class="layer ctab" src="c-tab.png" width="94" height="81" alt="">
             <input class="tab-hit ctab-hit" type="checkbox" id="c1" aria-label="Selector II" title="Selector II: Keep idle (*)">
             <img class="layer btab" src="b-tab.png" width="94" height="81" alt="">
-            <input class="tab-hit btab-hit" type="checkbox" id="b1" aria-label="Selector I" title="Selector I">
+            <input class="tab-hit btab-hit" type="checkbox" id="b1" aria-label="Selector I" title="Selector I: row A or row B">
         </div>
     </div>
     <p>Graphics created by DMN.</p>
