@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pappcomputer: Crack the Safe!</title>
+    <style>
+        .machine { zoom: 0.6; }
+        * { box-sizing: border-box }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            font: 16px system-ui, sans-serif;
+            background: #e9e7de;
+            color: #242424
+        }
+
+        h1 {
+            font-size: 1.4rem
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 16px 0
+        }
+
+        .controls fieldset {
+            border: 1px solid #999;
+            border-radius: 6px;
+            padding: 8px 12px
+        }
+
+        .controls label {
+            cursor: pointer;
+            margin-right: 12px
+        }
+
+        /* Native transparent checkbox directly over each visible tab. */
+        .tab-hit {
+            position: absolute;
+            z-index: 20;
+            width: 94px;
+            height: 81px;
+            margin: 0;
+            opacity: 0;
+            cursor: pointer;
+            appearance: none;
+            transition: transform .22s ease-in-out;
+        }
+        .btab-hit { left: 295px; top: 586px; }
+        .ctab-hit { left: 920px; top: 588px; }
+        .dtab-hit { left: 435px; top: 774px; height: 191px; }
+        body:has(#b1:checked) .btab-hit { transform: translateX(141px); }
+        body:has(#c1:checked) .ctab-hit { transform: translateX(141px); }
+        .tab-hit:focus-visible { opacity: .3; outline: 3px solid #2368bd; }
+        .viewport {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid #999;
+            background: white
+        }
+
+        .assembly {
+            position: relative;
+            width: 1569px;
+            height: 1000px;
+            isolation: isolate
+        }
+
+        /* Move artwork and clickable tab regions together without changing sliding transforms. */
+        .assembly > .layer,
+        .assembly > .tab-hit {
+            translate: 260px 0;
+        }
+        .layer {
+            position: absolute;
+            max-width: none;
+            height: auto;
+            pointer-events: none
+        }
+
+        .d {
+            z-index: 1;
+            left: -203px;
+            top: 40px
+        }
+
+        .c {
+            z-index: 2;
+            left: 316px;
+            top: 40px
+        }
+
+        .b {
+            z-index: 3;
+            left: 209px;
+            top: 40px
+        }
+
+        .y {
+            z-index: 4;
+            left: 475px;
+            top: 90px
+        }
+
+        .x {
+            z-index: 5;
+            left: 0;
+            top: 455px
+        }
+
+        .ctab {
+            z-index: 7;
+            left: 920px;
+            top: 588px
+        }
+
+        .btab {
+            z-index: 8;
+            left: 295px;
+            top: 586px
+        }
+
+        .b,
+        .c,
+        .d,
+        .btab,
+        .ctab {
+            transition: transform .22s ease-in-out;
+        }
+
+        body:has(#b1:checked) .b,
+        body:has(#b1:checked) .btab {
+            transform: translateX(141px)
+        }
+
+        body:has(#c1:checked) .c,
+        body:has(#c1:checked) .ctab {
+            transform: translateX(141px)
+        }
+
+        /* Legends printed over the stationary front panel, matched to its lettering. */
+        .bit-legend {
+            position: absolute;
+            z-index: 9;
+            translate: 260px 0;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #817b65;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .legend-a { left: 235px; top: 553px; }
+        .legend-b { left: 875px; top: 553px; }
+        .legend-c { left: 390px; top: 853px; }
+    
+        /* CSS-only inspection toggle; retain existing transform animations. */
+        .inspection-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .inspection-button { display: inline-block; margin: 8px 0 16px; padding: 9px 15px; border: 1px solid #666; border-radius: 6px; background: #f4f1e8; color: #303030; cursor: pointer; font: 600 15px Arial, sans-serif; }
+        .inspection-toggle:focus-visible + .inspection-button { outline: 3px solid #176cb5; outline-offset: 2px; }
+        #inspection:checked ~ .viewport .b,
+        #inspection:checked ~ .viewport .c,
+        #inspection:checked ~ .viewport .x { opacity: .70; }
+        .assembly > .b, .assembly > .c { transition: transform .22s ease-in-out, opacity .22s ease; }
+        .assembly > .x { transition: opacity .25s ease; }
+        #inspection:checked + .inspection-button { background: #d3e8e6; border-color: #176e70; }
+        #inspection:checked + .inspection-button .off-label { display: none; }
+        #inspection:not(:checked) + .inspection-button .on-label { display: none; }
+    
+        .safe-state { position: absolute; width: 1px; height: 1px; opacity: 0; }
+        .dtab-hit { display: none; user-select: none; }
+        body:has(#digit3:checked) .hit-3,
+        body:has(#digit7:checked) .hit-7,
+        body:has(#digit5:checked) .hit-5 { display: block; }
+        body:has(#digit7:checked) .d,
+        body:has(#digit7:checked) .dtab-hit { transform: translateX(282px); }
+        body:has(#digit5:checked) .d,
+        body:has(#digit5:checked) .dtab-hit { transform: translateX(564px); }
+    </style>
+</head>
+
+<body>
+    <h1>Pappcomputer: Tresor öffne dich! (Crack the Safe!)</h1>
+    <p>From the 1969 book "Wir bauen ein Computer" by Alexander Stüler.</p>
+    <p>Find the combination for 'O' that opens the safe. Click on the triangles to move the sliding panels.</p>
+    <input id="inspection" class="inspection-toggle" type="checkbox">
+    <label for="inspection" class="inspection-button"><span class="off-label">Transparent view</span><span class="on-label">Normal view</span></label>
+    <div class="viewport">
+        <div class="assembly machine">
+            <img class="layer d" src="d.png" width="1041" height="926" alt="">
+            <img class="layer c" src="c.png" width="785" height="628" alt="">
+            <img class="layer b" src="b.png" width="624" height="628" alt="">
+            <img class="layer y" src="y.png" width="386" height="240" alt="">
+            <img class="layer x" src="x.png" width="1309" height="440" alt="">
+            <span class="bit-legend legend-a">A</span>
+            <span class="bit-legend legend-b">B</span>
+            <span class="bit-legend legend-c">C</span>
+            <input class="safe-state" type="radio" name="digit0" id="digit3" checked>
+            <input class="safe-state" type="radio" name="digit0" id="digit7">
+            <input class="safe-state" type="radio" name="digit0" id="digit5">
+            <label class="tab-hit dtab-hit hit-3" for="digit7" title="Combination C: click for 7" aria-label="Digit C is 3, select 7"></label>
+            <label class="tab-hit dtab-hit hit-7" for="digit5" title="Combination C: click for 5" aria-label="Digit C is 7, select 5"></label>
+            <label class="tab-hit dtab-hit hit-5" for="digit3" title="Combination C: click for 3" aria-label="Digit C is 5, select 3"></label>
+            <img class="layer ctab" src="c-tab.png" width="94" height="81" alt="">
+            <input class="tab-hit ctab-hit" type="checkbox" id="c1" aria-label="Combination B" title="Combination B">
+            <img class="layer btab" src="b-tab.png" width="94" height="81" alt="">
+            <input class="tab-hit btab-hit" type="checkbox" id="b1" aria-label="Combination A" title="Combination A">
+        </div>
+    </div>
+    <p>Graphics created by DMN.</p>
+</body>
+
+</html>
