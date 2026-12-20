@@ -53,7 +53,7 @@
         }
         .btab-hit { left: 295px; top: 586px; }
         .ctab-hit { left: 920px; top: 588px; }
-        .dtab-hit { left: 580px; top: 774px; height: 191px; }
+        .dtab-hit { left: 580px; top: 889px; height: 77px; }
         body:has(#b1:checked) .btab-hit { transform: translateX(141px); }
         body:has(#c1:checked) .ctab-hit { transform: translateX(141px); }
         body:has(#d1:checked) .dtab-hit { transform: translateX(278px); }
@@ -149,7 +149,7 @@
         }
 
         /* Legends printed over the stationary front panel, matched to its lettering. */
-        .bit-legend {
+        .legend {
             position: absolute;
             z-index: 9;
             translate: 100px 0;
@@ -160,22 +160,33 @@
             white-space: nowrap;
             pointer-events: none;
         }
-        .legend-bit2 { left: 190px; top: 560px; }
-        .legend-bit1 { left: 815px; top: 560px; }
-        .legend-bit0 { left: 330px; top: 855px; }
+        .legend-iii { left: 240px; top: 560px; }
+        .legend-ii { left: 855px; top: 560px; }
+        .legend-i { left: 380px; top: 855px; }
     
-        /* CSS-only inspection toggle; retain existing transform animations. */
-        .inspection-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
-        .inspection-button { display: inline-block; margin: 8px 0 16px; padding: 9px 15px; border: 1px solid #666; border-radius: 6px; background: #f4f1e8; color: #303030; cursor: pointer; font: 600 15px Arial, sans-serif; }
-        .inspection-toggle:focus-visible + .inspection-button { outline: 3px solid #176cb5; outline-offset: 2px; }
-        #inspection:checked ~ .viewport .b,
-        #inspection:checked ~ .viewport .c,
-        #inspection:checked ~ .viewport .x { opacity: .70; }
-        .assembly > .b, .assembly > .c { transition: transform .22s ease-in-out, opacity .22s ease; }
-        .assembly > .x { transition: opacity .25s ease; }
-        #inspection:checked + .inspection-button { background: #d3e8e6; border-color: #176e70; }
-        #inspection:checked + .inspection-button .off-label { display: none; }
-        #inspection:not(:checked) + .inspection-button .on-label { display: none; }
+        /* Four-state CSS-only inspection, including matching selector tabs. */
+        .inspection-toggle { position:absolute; width:1px; height:1px; opacity:0; }
+        .inspection-button { display:inline-block; margin:8px 0 16px; padding:9px 15px; border:1px solid #666; border-radius:6px; background:#f4f1e8; color:#303030; cursor:pointer; font:600 15px Arial,sans-serif; }
+        .inspection-toggle:focus-visible ~ .inspection-controls .inspection-button { outline:3px solid #176cb5; }
+        .inspection-controls .inspection-button { display:none; }
+        #view-normal:checked ~ .inspection-controls .next-i,
+        #view-i:checked ~ .inspection-controls .next-ii,
+        #view-ii:checked ~ .inspection-controls .next-iii,
+        #view-iii:checked ~ .inspection-controls .next-normal { display:inline-block; }
+        .assembly > .b, .assembly > .c, .assembly > .btab, .assembly > .ctab { transition:transform .22s ease-in-out,opacity .25s ease; }
+        .assembly > .x, .assembly > .y { transition:opacity .25s ease; }
+        #view-i:checked ~ .viewport .x,
+        #view-i:checked ~ .viewport .y,
+        #view-ii:checked ~ .viewport .x,
+        #view-ii:checked ~ .viewport .y,
+        #view-ii:checked ~ .viewport .b,
+        #view-ii:checked ~ .viewport .btab,
+        #view-iii:checked ~ .viewport .x,
+        #view-iii:checked ~ .viewport .y,
+        #view-iii:checked ~ .viewport .b,
+        #view-iii:checked ~ .viewport .btab,
+        #view-iii:checked ~ .viewport .c,
+        #view-iii:checked ~ .viewport .ctab { opacity:.25; }
     </style>
 </head>
 
@@ -183,8 +194,16 @@
     <h1>Pappcomputer: Binary to Decimal</h1>
     <p>From the 1969 book "Wir bauen ein Computer" by Alexander Stüler.</p>
     <p>Convert a three-bit binary number to decimal. Click on the triangles to move the sliding panels.</p>
-    <input id="inspection" class="inspection-toggle" type="checkbox">
-    <label for="inspection" class="inspection-button"><span class="off-label">Transparent view</span><span class="on-label">Normal view</span></label>
+    <input class="inspection-toggle" type="radio" name="view" id="view-normal" checked>
+    <input class="inspection-toggle" type="radio" name="view" id="view-i">
+    <input class="inspection-toggle" type="radio" name="view" id="view-ii">
+    <input class="inspection-toggle" type="radio" name="view" id="view-iii">
+    <div class="inspection-controls">
+      <label class="inspection-button next-i" for="view-i">View Selector I</label>
+      <label class="inspection-button next-ii" for="view-ii">View Selector II</label>
+      <label class="inspection-button next-iii" for="view-iii">View Selector III</label>
+      <label class="inspection-button next-normal" for="view-normal">Normal view</label>
+    </div>
     <div class="viewport">
         <div class="assembly machine">
             <img class="layer d" src="d.png" width="1041" height="926" alt="">
@@ -192,9 +211,9 @@
             <img class="layer b" src="b.png" width="624" height="628" alt="">
             <img class="layer y" src="y.png" width="386" height="240" alt="">
             <img class="layer x" src="x.png" width="1309" height="440" alt="">
-            <span class="bit-legend legend-bit2">Bit 2</span>
-            <span class="bit-legend legend-bit1">Bit 1</span>
-            <span class="bit-legend legend-bit0">Bit 0</span>
+            <span class="legend legend-i">I</span>
+            <span class="legend legend-ii">II</span>
+            <span class="legend legend-iii">III</span>
             <input class="tab-hit dtab-hit" type="checkbox" id="d1" aria-label="Toggle bit 0" title="Toggle bit 0">
             <img class="layer ctab" src="c-tab.png" width="94" height="81" alt="">
             <input class="tab-hit ctab-hit" type="checkbox" id="c1" aria-label="Toggle bit 1" title="Toggle bit 1">
