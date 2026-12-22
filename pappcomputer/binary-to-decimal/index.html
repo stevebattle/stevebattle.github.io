@@ -6,12 +6,25 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Pappcomputer Binary to Decimal</title>
     <style>
-        .machine { zoom: 0.6; }
+        /* Zoom scales the entire assembly, including its clickable regions. */
+        .machine { zoom: 1; }
+        @media (max-width: 1500px) { .machine { zoom: .95; } }
+        @media (max-width: 1400px) { .machine { zoom: .85; } }
+        @media (max-width: 1200px) { .machine { zoom: .72; } }
+        @media (max-width: 1000px) { .machine { zoom: .59; } }
+        @media (max-width: 800px)  { .machine { zoom: .46; } }
+        @media (max-width: 640px)  { .machine { zoom: .36; } }
+        @media (max-width: 500px)  { .machine { zoom: .28; } }
+        @media (max-width: 400px)  { .machine { zoom: .22; } }
+        @media (max-width: 350px)  { .machine { zoom: .19; } }
+        /* Short landscape windows also need vertical clearance. */
+        @media (max-height: 600px) and (min-width: 801px) { .machine { zoom: .42; } }
+        @media (max-height: 450px) and (min-width: 801px) { .machine { zoom: .28; } }
         * { box-sizing: border-box }
 
         body {
             margin: 0;
-            padding: 24px;
+            padding: 12px;
             font: 16px system-ui, sans-serif;
             background: #e9e7de;
             color: #242424
@@ -187,6 +200,14 @@
         #view-iii:checked ~ .viewport .btab,
         #view-iii:checked ~ .viewport .c,
         #view-iii:checked ~ .viewport .ctab { opacity:.25; }
+        /* Fit both dimensions when the browser supports CSS length division.
+           Reserve 190px for heading, instructions, button and footer. */
+        @supports (zoom: calc(100vw / 1409px)) {
+          .machine {
+            zoom: clamp(.12, min(calc((100vw - 24px) / 1409px),
+                                 calc((100dvh - 190px) / 1000px)), 1);
+          }
+        }
     </style>
 </head>
 
@@ -210,7 +231,7 @@
             <img class="layer c" src="c.png" width="785" height="628" alt="">
             <img class="layer b" src="b.png" width="624" height="628" alt="">
             <img class="layer y" src="y.png" width="386" height="240" alt="">
-            <img class="layer x" src="x.png" width="1309" height="440" alt="">
+            <img class="layer x" src="x.png" width="1309" height="434" alt="">
             <span class="legend legend-i">I</span>
             <span class="legend legend-ii">II</span>
             <span class="legend legend-iii">III</span>
